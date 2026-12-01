@@ -54,11 +54,11 @@ const recordsNavigation = [
 
 const firmNavigation = [
   { id: 'services', label: 'Services & Pricing', icon: BadgeDollarSign },
-  { id: 'deadlines', label: 'Tax Deadlines', icon: CalendarDays },
+  { id: 'deadlines', label: 'Deadlines & Updates', icon: CalendarDays },
   { id: 'efile', label: 'Signatures & E-file', icon: FileCheck2 },
   { id: 'fees', label: 'Fees & Payouts', icon: CircleDollarSign },
-  { id: 'conversations', label: 'Conversation Log', icon: MessageSquareText },
-  { id: 'reviews', label: 'Reviews & Referrals', icon: Send },
+  { id: 'conversations', label: 'Activity Log', icon: MessageSquareText },
+  { id: 'reviews', label: 'Business Reviews', icon: Send },
   { id: 'reports', label: 'Reports', icon: TrendingUp },
 ] as const;
 
@@ -66,11 +66,12 @@ const businessNavigation = [
   { id: 'opportunities', label: 'Opportunities', icon: Target },
   { id: 'payments', label: 'Payments', icon: WalletCards },
   { id: 'marketing', label: 'Marketing', icon: Megaphone },
-  { id: 'memberships', label: 'Memberships', icon: Crown },
+  { id: 'memberships', label: 'Dominus 360 Memberships', icon: Crown },
   { id: 'swag', label: 'Dominus Swag', icon: ShoppingBag },
 ] as const;
 
 const teamNavigation = [
+  { id: 'onboarding', label: 'Onboarding', icon: UserRoundCheck },
   { id: 'training', label: 'Training', icon: GraduationCap },
   { id: 'automations', label: 'Automations', icon: Workflow },
   { id: 'campaigns', label: 'Campaigns', icon: Send },
@@ -88,20 +89,21 @@ const viewLabels: Record<CrmView, { title: string; eyebrow: string; description:
   intakes: { title: 'Client Intakes', eyebrow: 'Intake Center', description: 'Track every new intake from submission through document review.' },
   returns: { title: 'Tax Returns', eyebrow: 'Return Management', description: 'Follow each return from preparation through signature, filing, and acceptance.' },
   forms: { title: 'Forms', eyebrow: 'Forms Library', description: 'Keep IRS forms, signed agreements, and client forms organized in one place.' },
-  training: { title: 'Training', eyebrow: 'Team Development', description: 'Assign required courses and monitor consultant completion.' },
+  onboarding: { title: 'Consultant Onboarding', eyebrow: 'Team Setup', description: 'Issue credentials, create profiles, collect paperwork, and prepare each consultant for training.' },
+  training: { title: 'Dominus 360 Training', eyebrow: 'Team Development', description: 'Assign required courses, training dates, and monitor consultant completion.' },
   documents: { title: 'Documents', eyebrow: 'Secure Files', description: 'A unified view of client and consultant paperwork.' },
   refunds: { title: 'Refund Tracking', eyebrow: 'Client Refunds', description: 'See return and refund progress with clear next actions.' },
   services: { title: 'Services & Pricing', eyebrow: 'Service Catalog', description: 'Control what Dominus offers, client pricing, and the consultant split.' },
-  deadlines: { title: 'Tax Deadlines', eyebrow: 'Deadline Calendar', description: 'Keep federal deadlines, extensions, estimates, and notice response dates visible.' },
+  deadlines: { title: 'Tax Deadlines & Updates', eyebrow: 'Deadline Calendar', description: 'See tax due dates, required actions, training dates, programs, and future tax updates.' },
   efile: { title: 'Signatures & E-file', eyebrow: 'Filing Control', description: 'Track Form 8879 signatures, acknowledgments, rejections, and documented fixes.' },
   fees: { title: 'Fees & Payouts', eyebrow: 'Client Money', description: 'Connect quoted fees, collections, and the 70/30 consultant payout.' },
-  conversations: { title: 'Conversation Log', eyebrow: 'Client Communications', description: 'Keep every call, email, SMS, and message on the client record.' },
-  reviews: { title: 'Reviews & Referrals', eyebrow: 'Client Growth', description: 'Trigger review requests and attribute Legacy Bonuses to the right person.' },
+  conversations: { title: 'Activity Log', eyebrow: 'Client Communications', description: 'Record every phone call, text, email, meeting, contact, and internal note.' },
+  reviews: { title: 'Business Reviews', eyebrow: 'Client Experience', description: 'Track review requests, responses, ratings, and follow-up actions.' },
   reports: { title: 'Firm Reporting', eyebrow: 'Weekly Owner View', description: 'Revenue by consultant, acquisition cost by channel, and intake-to-filed cycle time.' },
   opportunities: { title: 'Opportunities', eyebrow: 'Growth Pipeline', description: 'Track the value, probability, owner, and next step for every open opportunity.' },
   payments: { title: 'Payments', eyebrow: 'Revenue & Payouts', description: 'See incoming revenue, outstanding balances, consultant payouts, and recent transactions.' },
   marketing: { title: 'Marketing', eyebrow: 'Campaign Performance', description: 'Monitor marketing spend, publishing activity, comments, likes, and channel performance.' },
-  memberships: { title: 'Memberships', eyebrow: 'Recurring Programs', description: 'Create and manage Dominus membership plans, benefits, pricing, and active members.' },
+  memberships: { title: 'Dominus 360 Memberships', eyebrow: 'Recurring Programs', description: 'Create plans and review the active members enrolled under every membership.' },
   swag: { title: 'Dominus Swag', eyebrow: 'Merchandise & Orders', description: 'Manage Dominus merchandise, inventory, order activity, and merchandise revenue.' },
 };
 
@@ -192,7 +194,7 @@ export default function CrmWorkspace(props: WorkspaceProps) {
         {props.activeView === 'calendar' && <CalendarView token={props.authToken} preview={props.isPreview} />}
         {props.activeView === 'automations' && <Automations />}
         {props.activeView === 'campaigns' && <Campaigns />}
-        {(['consultants','clients','intakes','returns','forms','training','documents','refunds'] as const).includes(props.activeView as never) && <RecordsPreview view={props.activeView as 'consultants' | 'clients' | 'intakes' | 'returns' | 'forms' | 'training' | 'documents' | 'refunds'} />}
+        {(['consultants','clients','intakes','returns','forms','onboarding','training','documents','refunds'] as const).includes(props.activeView as never) && <RecordsPreview view={props.activeView as 'consultants' | 'clients' | 'intakes' | 'returns' | 'forms' | 'onboarding' | 'training' | 'documents' | 'refunds'} />}
         {(['services','deadlines','efile','fees','conversations','reviews','reports'] as const).includes(props.activeView as never) && <TaxFirmPreview view={props.activeView as 'services' | 'deadlines' | 'efile' | 'fees' | 'conversations' | 'reviews' | 'reports'} />}
         {(['opportunities','payments','marketing','memberships','swag'] as const).includes(props.activeView as never) && <BusinessPreview view={props.activeView as 'opportunities' | 'payments' | 'marketing' | 'memberships' | 'swag'} />}
       </main>
