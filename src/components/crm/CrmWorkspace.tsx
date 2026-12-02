@@ -127,6 +127,12 @@ export default function CrmWorkspace(props: WorkspaceProps) {
   const { data } = props;
   const meta = viewLabels[props.activeView];
   const workspaceDate = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date());
+  const primaryActionLabel = props.activeView === 'clients' ? 'New Client' : props.activeView === 'consultants' ? 'New Consultant' : 'Add lead';
+  const runPrimaryAction = () => {
+    if (props.activeView === 'clients') { document.getElementById('new-client-button')?.click(); return; }
+    if (props.activeView === 'consultants') { document.getElementById('new-consultant-button')?.click(); return; }
+    props.onAddLead();
+  };
 
   const stageGroups = useMemo(() => {
     if (!data) return [];
@@ -186,7 +192,7 @@ export default function CrmWorkspace(props: WorkspaceProps) {
       <main id="crm-main" className="px-4 py-5 sm:px-5 xl:px-6 xl:py-6">
         {props.isPreview && <div className="mb-6 flex items-center gap-3 rounded-xl border border-sky-400/20 bg-sky-400/[0.07] px-4 py-3 text-xs text-sky-100"><Sparkles className="h-4 w-4 shrink-0 text-sky-300" /><span><strong>Local preview data.</strong> The interface is interactive; production records will come from Supabase when the project is active.</span></div>}
         {props.error && !props.isPreview && <div className="mb-6 flex items-start justify-between gap-4 rounded-xl border border-red-400/20 bg-red-400/[0.07] px-4 py-3 text-sm text-red-100" role="alert"><span>{props.error}</span><button onClick={props.onDismissError} aria-label="Dismiss error"><X className="h-4 w-4" /></button></div>}
-        <section className="crm-command-header mb-5 flex flex-col justify-between gap-6 px-5 py-5 sm:flex-row sm:items-end sm:px-6"><div className="relative z-10"><p className="text-[9px] font-bold uppercase tracking-[0.24em] text-dominus-gold/75">{meta.eyebrow}</p><h1 className="mt-1.5 font-serif text-2xl font-semibold sm:text-3xl">{meta.title}</h1><p className="mt-2 max-w-2xl text-xs leading-relaxed text-white/45 sm:text-[13px]">{meta.description}</p></div><div className="relative z-10 flex shrink-0 items-end gap-3"><div className="hidden text-right md:block"><p className="text-[8px] font-bold uppercase tracking-[0.2em] text-dominus-gold/55">Dominus workspace</p><p className="mt-1 text-[11px] text-white/45">{workspaceDate}</p></div><button type="button" onClick={props.onAddLead} className="inline-flex items-center gap-2 rounded-xl border border-dominus-gold/35 bg-black/35 px-3.5 py-2.5 text-[11px] font-semibold text-dominus-gold-light hover:bg-dominus-gold/15"><Plus className="h-3.5 w-3.5" /> Add lead</button></div></section>
+        <section className="crm-command-header mb-5 flex flex-col justify-between gap-6 px-5 py-5 sm:flex-row sm:items-end sm:px-6"><div className="relative z-10"><p className="text-[9px] font-bold uppercase tracking-[0.24em] text-dominus-gold/75">{meta.eyebrow}</p><h1 className="mt-1.5 font-serif text-2xl font-semibold sm:text-3xl">{meta.title}</h1><p className="mt-2 max-w-2xl text-xs leading-relaxed text-white/45 sm:text-[13px]">{meta.description}</p></div><div className="relative z-10 flex shrink-0 items-end gap-3"><div className="hidden text-right md:block"><p className="text-[8px] font-bold uppercase tracking-[0.2em] text-dominus-gold/55">Dominus workspace</p><p className="mt-1 text-[11px] text-white/45">{workspaceDate}</p></div><button type="button" onClick={runPrimaryAction} className="inline-flex items-center gap-2 rounded-xl border border-dominus-gold/35 bg-black/35 px-3.5 py-2.5 text-[11px] font-semibold text-dominus-gold-light hover:bg-dominus-gold/15"><Plus className="h-3.5 w-3.5" /> {primaryActionLabel}</button></div></section>
 
         {props.activeView === 'overview' && <Overview data={data} onOpenRecord={props.onOpenRecord} />}
         {props.activeView === 'pipeline' && <Pipeline groups={stageGroups} profiles={data?.profiles || []} selectedJourney={props.selectedJourney} onJourneyChange={props.onJourneyChange} pagination={data?.pagination} metrics={data?.metrics} onPageChange={props.onPageChange} updatingId={props.updatingId} onOpenRecord={props.onOpenRecord} onUpdateRecord={props.onUpdateRecord} />}
